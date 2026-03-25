@@ -1,0 +1,50 @@
+# AutoBuilder dependencies — for pip / venv users
+#
+# Setup with venv (Python 3.11+):
+#   python3 -m venv .venv
+#   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+#   pip install -r requirements.txt
+#   pip install -e .                 # install autobuilder CLI (editable)
+#
+# Then: cp .env.example .env  →  set your API key  →  autobuilder config
+
+# ── Core framework ────────────────────────────────────────────────────────────
+langgraph>=0.2
+langgraph-checkpoint-sqlite>=2.0
+langchain-community>=0.3
+langsmith>=0.2
+
+# ── LLM provider — uncomment ONE block ───────────────────────────────────────
+langchain-anthropic>=0.3      # default: Claude (requires ANTHROPIC_API_KEY)
+# langchain-ollama>=0.2       # local open-source, FREE, no key needed
+# langchain-groq>=0.2         # Groq free tier (requires GROQ_API_KEY)
+# langchain-openai>=0.2       # OpenAI or OpenAI-compatible
+
+# ── Persistence ───────────────────────────────────────────────────────────────
+aiosqlite>=0.20
+
+# ── Config & validation ───────────────────────────────────────────────────────
+pydantic>=2.0
+pydantic-settings>=2.0
+toml>=0.10
+
+# ── CLI & display ─────────────────────────────────────────────────────────────
+typer[all]>=0.12
+rich>=13
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog>=24
+
+# ── Templating ────────────────────────────────────────────────────────────────
+jinja2>=3.1
+
+# ── Web search ────────────────────────────────────────────────────────────────
+duckduckgo-search>=6
+
+# ── IDs ───────────────────────────────────────────────────────────────────────
+python-ulid>=2.0
+
+# ── Dev / test (optional) ─────────────────────────────────────────────────────
+# pytest>=8
+# pytest-asyncio>=0.23
+# pytest-cov

@@ -1,0 +1,58 @@
+# AutoBuilder Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# PROVIDER OPTIONS:
+#
+#  "anthropic"    — Claude (best quality, requires ANTHROPIC_API_KEY)
+#  "ollama"       — Local open-source models, FREE, no API key needed
+#                   Install: https://ollama.com  →  ollama pull llama3.2
+#  "groq"         — Fast cloud inference, free tier (requires GROQ_API_KEY)
+#  "openai"       — OpenAI GPT (requires OPENAI_API_KEY)
+#  "openai_compat"— Any OpenAI-compatible endpoint (LM Studio, vLLM, Together.ai)
+#                   Set OPENAI_API_BASE in .env
+
+[llm]
+provider = "ollama"
+model = "qwen2.5-coder:7b"
+fast_model = "qwen2.5-coder:7b"
+temperature = 0.3
+max_tokens = 8192
+
+# Groq free tier (better quality but rate-limited — good for low branch count):
+#   provider = "groq"
+#   model = "llama-3.3-70b-versatile"
+#   fast_model = "llama-3.1-8b-instant"
+
+# Other provider options (edit above to switch):
+#
+# Anthropic Claude:
+#   provider = "anthropic"
+#   model = "claude-sonnet-4-6"
+#   fast_model = "claude-haiku-4-5-20251001"
+#
+# Groq free tier:
+#   provider = "groq"
+#   model = "llama-3.3-70b-versatile"
+#   fast_model = "llama-3.1-8b-instant"
+
+[budget]
+max_branches = 3
+max_iterations_per_branch = 8
+max_total_llm_calls = 60
+max_wall_time_seconds = 1800
+min_score_to_proceed = 0.30
+
+[research]
+max_search_queries = 6
+search_provider = "duckduckgo"
+
+[evaluation]
+run_tests = true
+run_linting = true
+test_timeout_seconds = 60
+
+[storage]
+workspace_dir = "./workspace"
+
+[tracing]
+enabled = false
+project = "autobuilder"

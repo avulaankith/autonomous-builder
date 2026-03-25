@@ -1,0 +1,44 @@
+# Local environment and secrets
+.env
+.env.local
+.venv/
+venv/
+.python-version
+
+# Local agent/tooling state
+.claude/
+
+# Runtime workspace outputs
+workspace/
+
+# SQLite and checkpoint artifacts
+*.db
+*.db-shm
+*.db-wal
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Test and coverage outputs
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Type checker / linter caches
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
